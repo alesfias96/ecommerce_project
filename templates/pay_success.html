@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Pagamento completato - MiniShop{% endblock %}
+{% block content %}
+  <div class="panel">
+    <h1>✅ Pagamento completato</h1>
+    <p class="muted">
+      Se il pagamento è andato a buon fine, l’ordine verrà marcato come <b>PAID</b> dopo la conferma del webhook.
+    </p>
+    <a class="btn" href="/my_orders">Vai ai tuoi ordini</a>
+  </div>
+{% endblock %}

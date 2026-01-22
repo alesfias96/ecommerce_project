@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Registrati - MiniShop{% endblock %}
+
+{% block content %}
+  <div class="auth">
+    <div class="panel auth-card">
+      <h1>Registrazione</h1>
+      <p class="muted">Crea un nuovo account.</p>
+
+      {% if error %}
+        <div class="alert">{{ error }}</div>
+      {% endif %}
+
+      <form method="POST" class="form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <label>Nome e Cognome</label>
+        <input class="input" type="text" name="full_name" placeholder="Mario Rossi" required>
+
+        <label>Email</label>
+        <input class="input" type="email" name="email" placeholder="nome@esempio.com" required>
+
+        <label>Password</label>
+        <input class="input" type="password" name="password" placeholder="Min 10 caratteri (consigliato)" required>
+
+        <button class="btn primary w100" type="submit">Crea account</button>
+      </form>
+
+      <p class="muted small mt">
+        Hai già un account? <a class="link" href="/login">Login</a>
+      </p>
+    </div>
+  </div>
+{% endblock %}

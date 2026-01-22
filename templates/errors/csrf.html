@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Errore CSRF - MiniShop{% endblock %}
+{% block content %}
+  <div class="panel">
+    <h1>Richiesta non valida</h1>
+    <p class="muted">Il token di sicurezza non è valido o è scaduto. Ricarica la pagina e riprova.</p>
+    <a class="btn" href="/">Torna alla home</a>
+  </div>
+{% endblock %}

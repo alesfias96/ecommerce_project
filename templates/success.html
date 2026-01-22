@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Ordine creato - MiniShop{% endblock %}
+
+{% block content %}
+  <div class="panel success">
+    <h1>✅ Ordine creato</h1>
+    <p class="muted">L’ordine è stato salvato nel sistema.</p>
+
+    <div class="success-box">
+      <div>
+        <div class="muted small">ID ordine</div>
+        <div class="bigtext">{{ order_id }}</div>
+      </div>
+      <div class="right">
+        <div class="muted small">Totale</div>
+        <div class="bigtext">€ {{ "%.2f"|format(total) }}</div>
+      </div>
+    </div>
+
+    <div class="mt">
+      <a class="btn primary" href="/my_orders">Vai ai tuoi ordini</a>
+      <a class="btn ghost" href="/">Torna ai prodotti</a>
+    </div>
+  </div>
+{% endblock %}

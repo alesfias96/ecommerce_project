@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{% block title %}MiniShop{% endblock %}</title>
+        <link rel="stylesheet" href="/static/style.css">
+    </head>
+    <body>
+
+    <header class="site-header">
+        <div class="container header-row">
+        <a class="brand" href="/">MiniShop</a>
+
+        <nav class="nav">
+            <a class="nav-link" href="/cart">
+            Carrello <span class="badge">{{ cart_count }}</span>
+            </a>
+
+            {% if user %}
+            <span class="nav-text">Ciao, <b>{{ user["full_name"] }}</b></span>
+            <a class="nav-link" href="/my_orders">Ordini</a>
+            {% if user["email"] == "admin@shop.local" %}
+                <a class="nav-link" href="/admin">Admin</a>
+            {% endif %}
+            <a class="nav-link danger" href="/logout">Logout</a>
+            {% else %}
+            <a class="nav-link" href="/login">Login</a>
+            <a class="nav-link primary" href="/register">Registrati</a>
+            {% endif %}
+        </nav>
+        </div>
+    </header>
+
+    <main class="container page">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-row">
+        <span>© MiniShop</span>
+        <span class="muted">E-commerce demo in Flask</span>
+        </div>
+    </footer>
+
+    </body>
+</html>

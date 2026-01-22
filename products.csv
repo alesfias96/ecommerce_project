@@ -1,0 +1,4 @@
+sku,name,description,category,image_url,price,is_active,qty_on_hand
+SKU-001,Tazza premium,Tazza in ceramica,Casa,https://picsum.photos/seed/tazza/600/400,9.99,1,50
+SKU-002,Maglietta basic,Cotone 100%,Abbigliamento,https://picsum.photos/seed/maglia/600/400,19.99,1,80
+SKU-003,Libro Python pratico,Guida Python,Libri,https://picsum.photos/seed/libro/600/400,14.50,1,30

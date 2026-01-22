@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Login - MiniShop{% endblock %}
+
+{% block content %}
+  <div class="auth">
+    <div class="panel auth-card">
+      <h1>Login</h1>
+      <p class="muted">Accedi al tuo account.</p>
+
+      {% if error %}
+        <div class="alert">{{ error }}</div>
+      {% endif %}
+
+      <form method="POST" class="form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <label>Email</label>
+        <input class="input" type="email" name="email" placeholder="nome@esempio.com" required>
+
+        <label>Password</label>
+        <input class="input" type="password" name="password" placeholder="••••••••" required>
+
+        <button class="btn primary w100" type="submit">Entra</button>
+      </form>
+
+      <p class="muted small mt">
+        Non hai un account? <a class="link" href="/register">Registrati</a>
+      </p>
+    </div>
+  </div>
+{% endblock %}

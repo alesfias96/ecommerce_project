@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}I miei ordini - MiniShop{% endblock %}
+
+{% block content %}
+  <div class="page-title">
+    <h1>I miei ordini</h1>
+    <p class="muted">Storico ordini e stato.</p>
+  </div>
+
+  {% if orders|length == 0 %}
+    <div class="panel">
+      <p>Non hai ancora ordini.</p>
+      <a class="btn" href="/">Vai ai prodotti</a>
+    </div>
+  {% else %}
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Stato</th>
+            <th class="right">Totale</th>
+            <th>Data</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for o in orders %}
+          <tr>
+            <td><span class="pill">#{{ o["id"] }}</span></td>
+            <td>
+              <span class="status {{ o['status']|lower }}">{{ o["status"] }}</span>
+            </td>
+            <td class="right">€ {{ "%.2f"|format(o["total"]) }}</td>
+            <td class="muted">{{ o["created_at"] }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+{% endblock %}

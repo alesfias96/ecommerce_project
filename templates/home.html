@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Prodotti - MiniShop{% endblock %}
+
+{% block content %}
+  <div class="page-title">
+    <h1>Prodotti</h1>
+    <p class="muted">Sfoglia il catalogo e aggiungi al carrello.</p>
+  </div>
+
+  {% if products|length == 0 %}
+    <div class="panel">
+      <p>Nessun prodotto disponibile.</p>
+    </div>
+  {% else %}
+    <div class="grid">
+      {% for p in products %}
+        <article class="card">
+          {% if p["image_url"] %}
+          <div class="thumb">
+            <img src="{{ p['image_url'] }}" alt="{{ p['name'] }}">
+          </div>
+          {% endif %}
+
+          <div class="card-body">
+            <div class="meta">
+              <span class="pill">{{ p["category"] }}</span>
+              <span class="muted small">{{ p["sku"] }}</span>
+            </div>
+
+            <h3 class="card-title">
+              <a class="link" href="/product/{{ p['id'] }}">{{ p["name"] }}</a>
+            </h3>
+
+            <p class="price">€ {{ "%.2f"|format(p["price"]) }}</p>
+
+            <form action="/add_to_cart/{{ p['id'] }}" method="POST">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button class="btn primary w100" type="submit">Aggiungi al carrello</button>
+            </form>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endblock %}

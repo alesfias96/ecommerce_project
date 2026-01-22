@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Carrello - MiniShop{% endblock %}
+
+{% block content %}
+  <div class="page-title">
+    <h1>Carrello</h1>
+    <p class="muted">Controlla quantità e totale, poi completa l’ordine.</p>
+  </div>
+
+  {% if items|length == 0 %}
+    <div class="panel empty">
+      <p>Il carrello è vuoto.</p>
+      <a class="btn" href="/">Torna ai prodotti</a>
+    </div>
+  {% else %}
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Prodotto</th>
+            <th class="right">Prezzo</th>
+            <th class="center">Quantità</th>
+            <th class="right">Totale</th>
+            <th class="center">Azioni</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+          <tr>
+            <td>
+              <div class="row-title">{{ item.name }}</div>
+              <div class="muted small">ID: {{ item.id }}</div>
+            </td>
+            <td class="right">€ {{ "%.2f"|format(item.price) }}</td>
+            <td class="center"><span class="qty-pill">{{ item.qty }}</span></td>
+            <td class="right">€ {{ "%.2f"|format(item.line_total) }}</td>
+            <td class="center">
+              <form action="/remove_one/{{ item.id }}" method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn small" type="submit">-1</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cart-summary">
+      <div class="total">
+        <span>Totale</span>
+        <b>€ {{ "%.2f"|format(total) }}</b>
+      </div>
+
+      <form action="/checkout" method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn primary" type="submit">Checkout</button>
+      </form>
+    </div>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ product["name"] }} - MiniShop{% endblock %}
+
+{% block content %}
+  <div class="breadcrumbs">
+    <a class="crumb" href="/">Prodotti</a>
+    <span class="crumb-sep">/</span>
+    <span class="crumb">{{ product["name"] }}</span>
+  </div>
+
+  <section class="panel">
+    <div class="product">
+      <div class="product-media">
+        <img class="product-img" src="{{ product['image_url'] }}" alt="{{ product['name'] }}">
+      </div>
+
+      <div class="product-main">
+        <div class="meta">
+          <span class="pill">{{ product["category"] }}</span>
+          <span class="muted small">{{ product["sku"] }}</span>
+        </div>
+
+        <h1 class="product-title">{{ product["name"] }}</h1>
+        <p class="price big">€ {{ "%.2f"|format(product["price"]) }}</p>
+
+        <p class="muted">{{ product["description"] }}</p>
+
+        <form action="/add_to_cart/{{ product['id'] }}" method="POST" class="mt">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn primary" type="submit">Aggiungi al carrello</button>
+          <a class="btn ghost" href="/cart">Vai al carrello</a>
+        </form>
+      </div>
+    </div>
+  </section>
+{% endblock %}
